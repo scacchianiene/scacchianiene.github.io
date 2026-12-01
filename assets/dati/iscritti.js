@@ -1,25 +1,25 @@
 /* Iscritti al torneo, letti da Vesus. Solo dati pubblici: nome, titolo, Elo, federazione, provincia.
    Mai telefono, email, anno di nascita o pagamenti. */
 window.ISCRITTI = {
-  aggiornato: "29 novembre 2026", aggiornato_en: "29 November 2026",
+  aggiornato: "1 dicembre 2026", aggiornato_en: "1 December 2026",
   open: [
     { nome: "Open A", fascia: "ELO ≥ 1900", giocatori: [
-      { nome: "Bogacheva Nikol", titolo: "WCM", elo: 1892, fed: "ITA", prov: "RM" },
+      { nome: "Bogacheva Nikol", titolo: "WCM", elo: 1906, fed: "ITA", prov: "RM" },
       { nome: "Cobas Ferrer Dayamy", titolo: "WCM", elo: 1912, fed: "ITA", prov: "RM" },
-      { nome: "Manni Cristian", titolo: "1N", elo: 1955, fed: "ITA", prov: "RM" },
-      { nome: "Proietti Cobas Jorge", titolo: "FM", elo: 2248, fed: "ITA", prov: "RM" },
+      { nome: "Manni Cristian", titolo: "1N", elo: 2003, fed: "ITA", prov: "RM" },
+      { nome: "Proietti Cobas Jorge", titolo: "FM", elo: 2255, fed: "ITA", prov: "RM" },
       { nome: "Sforza Michelangelo", titolo: "CN", elo: 1993, fed: "ITA", prov: "BO" }
     ] },
     { nome: "Open B", fascia: "ELO 1700-2000", giocatori: [
       { nome: "Alastra Melchiorre", titolo: "2N", elo: 1713, fed: "ITA", prov: "RM" },
-      { nome: "Buffoni Luca", titolo: "1N", elo: 1916, fed: "ITA", prov: "RM" },
-      { nome: "Mashrqui Kerolos Moheb George Hana", titolo: "2N", elo: 1722, fed: "ITA", prov: "RM" },
+      { nome: "Buffoni Luca", titolo: "1N", elo: 1957, fed: "ITA", prov: "RM" },
+      { nome: "Mashrqui Kerolos Moheb George Hana", titolo: "2N", elo: 1774, fed: "ITA", prov: "RM" },
       { nome: "Proietti Giorgio", titolo: "1N", elo: 1859, fed: "ITA", prov: "RM" }
     ] },
     { nome: "Open C", fascia: "ELO < 1700", giocatori: [
       { nome: "Abramowicz Patrik", titolo: "", elo: 1418, fed: "POL", prov: "RM" },
       { nome: "Baruzzi Leonardo", titolo: "", elo: 1453, fed: "ITA", prov: "RM" },
-      { nome: "Buffoni Emilia", titolo: "2N", elo: 1557, fed: "ITA", prov: "RM" },
+      { nome: "Buffoni Emilia", titolo: "2N", elo: 1556, fed: "ITA", prov: "RM" },
       { nome: "Cassanese Gianluca", titolo: "", elo: 1399, fed: "ITA", prov: "RM" },
       { nome: "Dogariu Claudia", titolo: "", elo: 1441, fed: "ITA", prov: "RM" },
       { nome: "Franceschi Matteo", titolo: "2N", elo: 1604, fed: "ITA", prov: "RM" },
