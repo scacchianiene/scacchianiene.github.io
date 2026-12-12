@@ -124,6 +124,7 @@ details.regolamento > summary { cursor: pointer; text-align: center; font-weight
 .piede { border-top: 6px solid var(--bordeaux); background: var(--avorio) url("../img/maschera-dx.jpg") right bottom / auto 100% no-repeat; padding: 2rem 0 2.5rem; min-height: 15rem; }
 .piede .loghi { display: flex; flex-wrap: wrap; gap: 1.5rem 2.2rem; align-items: center; margin-bottom: 1.4rem; max-width: 46rem; }
 .piede .loghi img { height: 3.6rem; width: auto; }
+.piede .loghi a { display: block; line-height: 0; }
 .piede p { margin: 0 0 0.3rem; max-width: 40rem; font-size: 0.95rem; }
 
 /* ---------- Pagine interne ---------- */
