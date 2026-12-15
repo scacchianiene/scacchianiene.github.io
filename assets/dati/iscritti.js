@@ -1,7 +1,7 @@
 /* Iscritti al torneo, letti da Vesus. Solo dati pubblici: nome, titolo, Elo, federazione, provincia.
    Mai telefono, email, anno di nascita o pagamenti. */
 window.ISCRITTI = {
-  aggiornato: "14 dicembre 2026", aggiornato_en: "14 December 2026",
+  aggiornato: "15 dicembre 2026", aggiornato_en: "15 December 2026",
   open: [
     { nome: "Open A", fascia: "ELO ≥ 1900", giocatori: [
       { nome: "Bogacheva Nikol", titolo: "WCM", elo: 1906, fed: "ITA", prov: "RM" },
@@ -15,6 +15,7 @@ window.ISCRITTI = {
       { nome: "Alastra Melchiorre", titolo: "2N", elo: 1713, fed: "ITA", prov: "RM" },
       { nome: "Buffoni Luca", titolo: "1N", elo: 1957, fed: "ITA", prov: "RM" },
       { nome: "Mashrqui Kerolos Moheb George Hana", titolo: "2N", elo: 1774, fed: "ITA", prov: "RM" },
+      { nome: "Moretti Lorenzo", titolo: "1N", elo: 1836, fed: "ITA", prov: "CA" },
       { nome: "Proietti Giorgio", titolo: "1N", elo: 1859, fed: "ITA", prov: "RM" }
     ] },
     { nome: "Open C", fascia: "ELO < 1700", giocatori: [
@@ -28,7 +29,9 @@ window.ISCRITTI = {
       { nome: "Franceschi Matteo", titolo: "2N", elo: 1604, fed: "ITA", prov: "RM" },
       { nome: "Ichim William", titolo: "2N", elo: 1473, fed: "ITA", prov: "LT" },
       { nome: "Liberatore Pietro", titolo: "3N", elo: 1540, fed: "ITA", prov: "AQ" },
+      { nome: "Mastrostefano Daniele", titolo: "2N", elo: 1621, fed: "ITA", prov: "RM" },
       { nome: "Proietti Cobas Marcelo", titolo: "", elo: 1399, fed: "ITA", prov: "RM" },
+      { nome: "Soldano Michele", titolo: "3N", elo: 1500, fed: "ITA", prov: "RM" },
       { nome: "Spadone Daniele", titolo: "3N", elo: 1547, fed: "ITA", prov: "RM" }
     ] }
   ]
