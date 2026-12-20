@@ -137,6 +137,8 @@ details.regolamento > summary { cursor: pointer; text-align: center; font-weight
 .scelta-turno button { font: inherit; font-weight: 700; color: var(--bordeaux); background: transparent; border: 2px solid var(--bordeaux); padding: 0.5rem 1rem; border-radius: 2px; cursor: pointer; }
 .scelta-turno button[aria-pressed="true"] { background: var(--bordeaux); color: var(--avorio); }
 .scelta-turno button small { display: block; font-weight: 400; font-size: 0.8rem; }
+.scelta-turno button:disabled { opacity: 0.4; cursor: default; }
+.partite + .scelta-turno, .scelta-turno + .partite { padding-top: 0; }
 .torneo-open { max-width: 54rem; margin: 0 auto 2.2rem; }
 .torneo-open h3 { font-family: var(--titolo); font-weight: 600; font-size: 1.6rem; margin: 0 0 0.5rem; border-left: 12px solid var(--oro); padding-left: 0.8rem; }
 table.accoppiamenti { width: 100%; border-collapse: collapse; background: var(--avorio-chiaro); }

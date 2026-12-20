@@ -23,6 +23,11 @@
   var elMosse = document.getElementById("mosse");
   var elLista = document.getElementById("lista");
   var elCerca = document.getElementById("cerca");
+  var elScelta = document.getElementById("scelta-turno");
+  var turnoScelto = null;   // turno mostrato nell'elenco
+  // Turni del torneo: almeno 5 (il Carnival), di piu' se i dati ne contengono altri.
+  var numTurni = partite.reduce(function (m, p) { return Math.max(m, parseInt(p.turno, 10) || 0); }, window.NUM_TURNI || 5);
+  function delTurno(n) { return partite.filter(function (p) { return String(p.turno) === String(n); }); }
 
   function el(tag, attributi) {
     var n = document.createElement(tag);
@@ -143,10 +148,37 @@
   }
 
   /* ---- Elenco delle partite con ricerca ---- */
+  /* ---- Pulsanti dei turni ---- */
+  function disegnaTurni() {
+    if (!elScelta) return;
+    elScelta.textContent = "";
+    for (var n = 1; n <= numTurni; n++) {
+      (function (n) {
+        var quante = delTurno(n).length;
+        var b = el("button", { type: "button", "aria-pressed": String(n) === String(turnoScelto) ? "true" : "false" });
+        b.appendChild(document.createTextNode(T(n + "° turno", "Round " + n)));
+        b.appendChild(el("small", { testo: quante === 0 ? T("nessuna partita", "no games yet") : quante === 1 ? T("1 partita", "1 game") : T(quante + " partite", quante + " games") }));
+        if (!quante) b.disabled = true;
+        b.addEventListener("click", function () { scegliTurno(n); });
+        elScelta.appendChild(b);
+      })(n);
+    }
+  }
+
+  function scegliTurno(n, partita) {
+    turnoScelto = n;
+    elCerca.value = "";
+    disegnaTurni();
+    disegnaLista();
+    var p = partita || delTurno(n)[0];
+    if (p) apri(p);
+  }
+
   function disegnaLista() {
     var filtro = (elCerca.value || "").trim().toLowerCase();
     elLista.textContent = "";
-    var visibili = partite.filter(function (p) {
+    var base = turnoScelto === null ? partite : delTurno(turnoScelto);
+    var visibili = base.filter(function (p) {
       return !filtro || [p.bianco, p.nero, p.open, L(p, "evento"), turnoN(p.turno)].join(" ").toLowerCase().indexOf(filtro) !== -1;
     });
     if (!partite.length) return;
@@ -181,12 +213,15 @@
   });
 
   /* ---- Avvio: apre la partita indicata nell'indirizzo (?p=...) oppure la prima ---- */
-  disegnaLista();
   if (partite.length) {
+    // Si apre la partita indicata nell'indirizzo, altrimenti la prima dell'ultimo turno giocato.
     var richiesta = new URLSearchParams(window.location.search).get("p");
-    var iniziale = partite.filter(function (p) { return p.id === richiesta; })[0] || partite[0];
-    apri(iniziale);
+    var ultimo = partite.reduce(function (m, p) { return Math.max(m, parseInt(p.turno, 10) || 0); }, 0);
+    var iniziale = partite.filter(function (p) { return p.id === richiesta; })[0] || delTurno(ultimo)[0] || partite[0];
+    scegliTurno(iniziale.turno, iniziale);
   } else {
+    disegnaTurni();
+    disegnaLista();
     // Nessuna partita ancora: resta visibile la struttura, con la scacchiera nella posizione iniziale.
     corrente = { id: "", mosse: [], fens: ["rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"], da: [], a: [], bianco: "", nero: "" };
     passo = 0;
