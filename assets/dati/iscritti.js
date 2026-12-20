@@ -16,6 +16,8 @@ window.ISCRITTI = {
     { nome: "Open B", fascia: "ELO 1700-2000", giocatori: [
       { nome: "Alastra Melchiorre", titolo: "2N", elo: 1713, fed: "ITA", prov: "RM" },
       { nome: "Buffoni Luca", titolo: "1N", elo: 1957, fed: "ITA", prov: "RM" },
+      { nome: "De Angelis Nico", titolo: "2N", elo: 1772, fed: "ITA", prov: "RM" },
+      { nome: "De Luzi Roberto", titolo: "1N", elo: 1767, fed: "ITA", prov: "RM" },
       { nome: "Irazza Nico", titolo: "1N", elo: 1804, fed: "ITA", prov: "RM" },
       { nome: "Mashrqui Kerolos Moheb George Hana", titolo: "2N", elo: 1774, fed: "ITA", prov: "RM" },
       { nome: "Moretti Lorenzo", titolo: "1N", elo: 1836, fed: "ITA", prov: "CA" },
@@ -31,8 +33,6 @@ window.ISCRITTI = {
       { nome: "Cassanese Gianluca", titolo: "", elo: 1399, fed: "ITA", prov: "RM" },
       { nome: "Cavinato Ermes", titolo: "2N", elo: 1632, fed: "ITA", prov: "SP" },
       { nome: "Chelaru Edoardo George", titolo: "", elo: 1399, fed: "ITA", prov: "RM" },
-      { nome: "De Angelis Nico", titolo: "2N", elo: 1772, fed: "ITA", prov: "RM" },
-      { nome: "De Luzi Roberto", titolo: "1N", elo: 1767, fed: "ITA", prov: "RM" },
       { nome: "Di Nardo Giuseppe", titolo: "3N", elo: 1480, fed: "ITA", prov: "RM" },
       { nome: "Dogariu Claudia", titolo: "", elo: 1441, fed: "ITA", prov: "RM" },
       { nome: "Franceschi Matteo", titolo: "2N", elo: 1604, fed: "ITA", prov: "RM" },
