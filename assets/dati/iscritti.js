@@ -1,10 +1,11 @@
 /* Iscritti al torneo, letti da Vesus. Solo dati pubblici: nome, titolo, Elo, federazione, provincia.
    Mai telefono, email, anno di nascita o pagamenti. */
 window.ISCRITTI = {
-  aggiornato: "17 dicembre 2026", aggiornato_en: "17 December 2026",
+  aggiornato: "20 dicembre 2026", aggiornato_en: "20 December 2026",
   open: [
     { nome: "Open A", fascia: "ELO ≥ 1900", giocatori: [
       { nome: "Bogacheva Nikol", titolo: "WCM", elo: 1906, fed: "ITA", prov: "RM" },
+      { nome: "Ciampi Vincenzo", titolo: "FM", elo: 1922, fed: "ITA", prov: "RM" },
       { nome: "Cobas Ferrer Dayamy", titolo: "WCM", elo: 1912, fed: "ITA", prov: "RM" },
       { nome: "D Andrea Stefano", titolo: "CN", elo: 1969, fed: "ITA", prov: "PG" },
       { nome: "Lelli Adriano", titolo: "CM", elo: 2215, fed: "ITA", prov: "RM" },
@@ -15,9 +16,11 @@ window.ISCRITTI = {
     { nome: "Open B", fascia: "ELO 1700-2000", giocatori: [
       { nome: "Alastra Melchiorre", titolo: "2N", elo: 1713, fed: "ITA", prov: "RM" },
       { nome: "Buffoni Luca", titolo: "1N", elo: 1957, fed: "ITA", prov: "RM" },
+      { nome: "Irazza Nico", titolo: "1N", elo: 1804, fed: "ITA", prov: "RM" },
       { nome: "Mashrqui Kerolos Moheb George Hana", titolo: "2N", elo: 1774, fed: "ITA", prov: "RM" },
       { nome: "Moretti Lorenzo", titolo: "1N", elo: 1836, fed: "ITA", prov: "CA" },
-      { nome: "Proietti Giorgio", titolo: "1N", elo: 1859, fed: "ITA", prov: "RM" }
+      { nome: "Proietti Giorgio", titolo: "1N", elo: 1859, fed: "ITA", prov: "RM" },
+      { nome: "Vellone Andrea", titolo: "1N", elo: 1731, fed: "ITA", prov: "RM" }
     ] },
     { nome: "Open C", fascia: "ELO < 1700", giocatori: [
       { nome: "Abramowicz Patrik", titolo: "", elo: 1418, fed: "POL", prov: "RM" },
@@ -27,12 +30,22 @@ window.ISCRITTI = {
       { nome: "Buffoni Emilia", titolo: "2N", elo: 1556, fed: "ITA", prov: "RM" },
       { nome: "Cassanese Gianluca", titolo: "", elo: 1399, fed: "ITA", prov: "RM" },
       { nome: "Cavinato Ermes", titolo: "2N", elo: 1632, fed: "ITA", prov: "SP" },
+      { nome: "Chelaru Edoardo George", titolo: "", elo: 1399, fed: "ITA", prov: "RM" },
+      { nome: "De Angelis Nico", titolo: "2N", elo: 1772, fed: "ITA", prov: "RM" },
+      { nome: "De Luzi Roberto", titolo: "1N", elo: 1767, fed: "ITA", prov: "RM" },
+      { nome: "Di Nardo Giuseppe", titolo: "3N", elo: 1480, fed: "ITA", prov: "RM" },
       { nome: "Dogariu Claudia", titolo: "", elo: 1441, fed: "ITA", prov: "RM" },
       { nome: "Franceschi Matteo", titolo: "2N", elo: 1604, fed: "ITA", prov: "RM" },
       { nome: "Ichim William", titolo: "2N", elo: 1473, fed: "ITA", prov: "LT" },
+      { nome: "Liani Carlo", titolo: "3N", elo: 1552, fed: "ITA", prov: "RM" },
       { nome: "Liberatore Pietro", titolo: "3N", elo: 1540, fed: "ITA", prov: "AQ" },
+      { nome: "Martini Massimo", titolo: "", elo: 1399, fed: "ITA", prov: "RM" },
       { nome: "Mastrostefano Daniele", titolo: "2N", elo: 1621, fed: "ITA", prov: "RM" },
       { nome: "Proietti Cobas Marcelo", titolo: "", elo: 1399, fed: "ITA", prov: "RM" },
+      { nome: "Sanfilippo Giovanni", titolo: "", elo: 1399, fed: "ITA", prov: "RM" },
+      { nome: "Scrocca Roberto", titolo: "3N", elo: 1473, fed: "ITA", prov: "RM" },
+      { nome: "Sgrignuoli Giordano", titolo: "2N", elo: 1649, fed: "ITA", prov: "RM" },
+      { nome: "Sinesi Samuele", titolo: "", elo: 1399, fed: "ITA", prov: "RM" },
       { nome: "Soldano Michele", titolo: "3N", elo: 1500, fed: "ITA", prov: "RM" },
       { nome: "Spadone Daniele", titolo: "3N", elo: 1547, fed: "ITA", prov: "RM" }
     ] }
