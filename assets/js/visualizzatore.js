@@ -157,7 +157,6 @@
         var quante = delTurno(n).length;
         var b = el("button", { type: "button", "aria-pressed": String(n) === String(turnoScelto) ? "true" : "false" });
         b.appendChild(document.createTextNode(T(n + "° turno", "Round " + n)));
-        b.appendChild(el("small", { testo: quante === 0 ? T("nessuna partita", "no games yet") : quante === 1 ? T("1 partita", "1 game") : T(quante + " partite", quante + " games") }));
         if (!quante) b.disabled = true;
         b.addEventListener("click", function () { scegliTurno(n); });
         elScelta.appendChild(b);
