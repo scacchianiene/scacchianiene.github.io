@@ -166,7 +166,7 @@
   }
 
   /* ---- Comandi ---- */
-  document.getElementById("inizio").addEventListener("click", function () { vai(0); });
+  document.getElementById("prima-mossa").addEventListener("click", function () { vai(0); });
   document.getElementById("indietro").addEventListener("click", function () { vai(passo - 1); });
   document.getElementById("avanti").addEventListener("click", function () { vai(passo + 1); });
   document.getElementById("fine").addEventListener("click", function () { vai(corrente.mosse.length); });
