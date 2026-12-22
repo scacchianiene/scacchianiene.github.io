@@ -1,7 +1,7 @@
 /* Iscritti al torneo, letti da Vesus. Solo dati pubblici: nome, titolo, Elo, federazione, provincia.
    Mai telefono, email, anno di nascita o pagamenti. */
 window.ISCRITTI = {
-  aggiornato: "20 dicembre 2026", aggiornato_en: "20 December 2026",
+  aggiornato: "22 dicembre 2026", aggiornato_en: "22 December 2026",
   open: [
     { nome: "Open A", fascia: "ELO ≥ 1900", giocatori: [
       { nome: "Bogacheva Nikol", titolo: "WCM", elo: 1906, fed: "ITA", prov: "RM" },
@@ -20,6 +20,7 @@ window.ISCRITTI = {
       { nome: "De Luzi Roberto", titolo: "1N", elo: 1767, fed: "ITA", prov: "RM" },
       { nome: "Irazza Nico", titolo: "1N", elo: 1804, fed: "ITA", prov: "RM" },
       { nome: "Mashrqui Kerolos Moheb George Hana", titolo: "2N", elo: 1774, fed: "ITA", prov: "RM" },
+      { nome: "Mion Matteo", titolo: "2N", elo: 1680, fed: "ITA", prov: "LT" },
       { nome: "Moretti Lorenzo", titolo: "1N", elo: 1836, fed: "ITA", prov: "CA" },
       { nome: "Proietti Giorgio", titolo: "1N", elo: 1859, fed: "ITA", prov: "RM" },
       { nome: "Vellone Andrea", titolo: "1N", elo: 1731, fed: "ITA", prov: "RM" }
