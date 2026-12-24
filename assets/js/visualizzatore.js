@@ -186,7 +186,7 @@
   function scriviVariante() {
     var box = document.getElementById("variante");
     if (!box) return;
-    box.hidden = !variante;
+    box.hidden = document.getElementById("torna-sopra").hidden = !variante;
     if (!variante) return;
     var dove = document.getElementById("variante-mosse");
     dove.textContent = "";
@@ -354,8 +354,8 @@
     if (!elAccendi) return;
     var acceso = motoreAcceso(), dati = document.getElementById("motore-dati"), barra = document.getElementById("barra-motore");
     elAccendi.setAttribute("aria-pressed", String(acceso));
-    elAccendi.textContent = acceso ? T("Spegni l'analisi", "Turn analysis off") : T("Accendi l'analisi", "Turn analysis on");
-    document.getElementById("motore").hidden = !corrente || !corrente.mosse.length;
+    elAccendi.textContent = acceso ? T("Ferma il motore", "Stop the engine") : T("Avvia il motore", "Start the engine");
+    document.getElementById("azioni-scacchiera").hidden = document.getElementById("motore").hidden = !corrente || !corrente.mosse.length;
     dati.hidden = barra.hidden = !acceso;
     document.getElementById("andamento").hidden = !acceso;
     if (!acceso) return;
@@ -462,7 +462,7 @@
   document.getElementById("indietro").addEventListener("click", indietro);
   document.getElementById("avanti").addEventListener("click", avanti);
   document.getElementById("fine").addEventListener("click", allaFine);
-  if (document.getElementById("torna-partita")) document.getElementById("torna-partita").addEventListener("click", function () { vai(passo); });
+  Array.prototype.forEach.call(document.querySelectorAll(".torna-partita"), function (b) { b.addEventListener("click", function () { vai(passo); }); });
   document.getElementById("ruota").addEventListener("click", function () { ruotata = !ruotata; scriviGiocatori(); disegnaScacchiera(); scriviMotore(); });
   if (elCerca) elCerca.addEventListener("input", disegnaLista);
   document.addEventListener("keydown", function (e) {

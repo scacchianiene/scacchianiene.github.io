@@ -344,8 +344,13 @@ html { scroll-behavior: smooth; }
 .barra-motore div { background: #fffdf6; height: 50%; transition: height 0.25s; }
 @media (prefers-reduced-motion: reduce) { .barra-motore div { transition: none; } }
 .motore { border-top: 3px solid var(--bordeaux); padding: 0.8rem 0; }
-#accendi-motore, #torna-partita { font: inherit; font-weight: 700; color: var(--bordeaux); background: transparent; border: 2px solid var(--bordeaux); padding: 0.5rem 1rem; border-radius: 2px; cursor: pointer; }
-#accendi-motore:hover, #accendi-motore[aria-pressed="true"], #torna-partita:hover { background: var(--bordeaux); color: var(--avorio); }
+/* Avvia il motore e Torna alla partita: subito sopra la scacchiera, in oro come il pulsante delle iscrizioni */
+.azioni-scacchiera { display: flex; gap: 0.6rem; margin-bottom: 0.5rem; }
+.azioni-scacchiera .azione { flex: 1; }
+.azione { font: inherit; font-weight: 700; font-size: 1.05rem; color: var(--bordeaux-scuro); background: var(--oro-chiaro); border: 2px solid var(--oro-chiaro); padding: 0.65rem 0.8rem; border-radius: 2px; cursor: pointer; }
+.azione:hover { background: var(--bordeaux); border-color: var(--bordeaux); color: var(--avorio); }
+#accendi-motore[aria-pressed="true"] { background: transparent; border-color: var(--bordeaux); color: var(--bordeaux); }
+#accendi-motore[aria-pressed="true"]:hover { background: var(--bordeaux); color: var(--avorio); }
 .motore p { margin: 0.6rem 0 0; }
 .motore .valutazione strong { font-family: var(--titolo); font-size: 1.5rem; margin-right: 0.4rem; }
 .motore .suggerimento { text-align: left; margin: 0 0 0.6rem; }
@@ -393,3 +398,4 @@ html { scroll-behavior: smooth; }
 .partite.due { grid-template-columns: minmax(18rem, 34rem) minmax(15rem, 1fr); width: min(100% - 2.5rem, var(--larghezza)); margin-top: 2rem; scroll-margin-top: 4.5rem; }
 @media (max-width: 60rem) { .partite.due { grid-template-columns: minmax(0, 1fr); scroll-margin-top: 0; } }
 @media (max-width: 34rem) { .galleria-partite { grid-template-columns: 1fr 1fr; gap: 0.8rem; } .carta { padding: 0.5rem; } .carta .chi { font-size: 0.95rem; } }
+@media (max-width: 34rem) { .azioni-scacchiera { gap: 0.4rem; } .azioni-scacchiera .azione { font-size: 0.95rem; padding-inline: 0.3rem; white-space: nowrap; } }

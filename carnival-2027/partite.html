@@ -9,7 +9,7 @@
 <link rel="alternate" hreflang="it" href="https://scacchianiene.com/carnival-2027/partite.html">
 <link rel="alternate" hreflang="en" href="https://scacchianiene.com/carnival-2027/en/partite.html">
 <link rel="alternate" hreflang="x-default" href="https://scacchianiene.com/carnival-2027/partite.html">
-<link rel="stylesheet" href="../assets/css/stile.css?v=680a4760">
+<link rel="stylesheet" href="../assets/css/stile.css?v=3e03f4a8">
 </head>
 <body id="inizio">
 
@@ -48,6 +48,10 @@
     </section>
 
     <section class="tavolo" aria-label="Scacchiera">
+      <div class="azioni-scacchiera" id="azioni-scacchiera" hidden>
+        <button type="button" class="azione" id="accendi-motore" aria-pressed="false">Avvia il motore</button>
+        <button type="button" class="azione torna-partita" id="torna-sopra" hidden>Torna alla partita</button>
+      </div>
       <div class="giocatore" id="giocatore-sopra"></div>
       <div class="campo">
         <div class="barra-motore" id="barra-motore" aria-hidden="true" hidden><div id="barra-bianco"></div></div>
@@ -69,7 +73,6 @@
       <p class="dove" id="dove"></p>
       <div class="motore" id="motore" hidden>
         <p class="suggerimento">Muovi i pezzi sulla scacchiera per provare altre mosse.</p>
-        <button type="button" id="accendi-motore" aria-pressed="false">Accendi l'analisi</button>
         <div id="motore-dati" hidden>
           <p class="valutazione"><strong id="motore-voto"></strong> <span id="motore-parole"></span></p>
           <ol class="righe" id="motore-righe" aria-label="Mosse migliori"></ol>
@@ -80,7 +83,7 @@
       <div class="variante" id="variante" hidden>
         <p>Stai provando una variante</p>
         <div class="linea" id="variante-mosse"></div>
-        <button type="button" id="torna-partita">Torna alla partita</button>
+        <button type="button" class="azione torna-partita">Torna alla partita</button>
       </div>
       <div class="mosse" id="mosse"></div>
       <div class="andamento" id="andamento" hidden>
@@ -114,6 +117,6 @@
 <script src="../assets/js/pezzi.js?v=479aa77c"></script>
 <script src="../assets/dati/partite.js?v=7ca328a4"></script>
 <script src="../assets/js/motore.js?v=ad3214b6"></script>
-<script src="../assets/js/visualizzatore.js?v=489cd6c2"></script>
+<script src="../assets/js/visualizzatore.js?v=7ec70932"></script>
 </body>
 </html>

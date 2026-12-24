@@ -10,7 +10,7 @@
 <link href="https://scacchianiene.com/carnival-2027/partite.html" hreflang="it" rel="alternate"/>
 <link href="https://scacchianiene.com/carnival-2027/en/partite.html" hreflang="en" rel="alternate"/>
 <link href="https://scacchianiene.com/carnival-2027/partite.html" hreflang="x-default" rel="alternate"/>
-<link href="../../assets/css/stile.css?v=680a4760" rel="stylesheet"/>
+<link href="../../assets/css/stile.css?v=3e03f4a8" rel="stylesheet"/>
 </head>
 <body id="inizio">
 <header class="barra">
@@ -43,6 +43,10 @@
 <ol id="lista"></ol>
 </section>
 <section aria-label="Chessboard" class="tavolo">
+<div class="azioni-scacchiera" hidden="" id="azioni-scacchiera">
+<button aria-pressed="false" class="azione" id="accendi-motore" type="button">Start the engine</button>
+<button class="azione torna-partita" hidden="" id="torna-sopra" type="button">Back to the game</button>
+</div>
 <div class="giocatore" id="giocatore-sopra"></div>
 <div class="campo">
 <div aria-hidden="true" class="barra-motore" hidden="" id="barra-motore"><div id="barra-bianco"></div></div>
@@ -63,7 +67,6 @@
 <p class="dove" id="dove"></p>
 <div class="motore" hidden="" id="motore">
 <p class="suggerimento">Move the pieces on the board to try other moves.</p>
-<button aria-pressed="false" id="accendi-motore" type="button">Turn analysis on</button>
 <div hidden="" id="motore-dati">
 <p class="valutazione"><strong id="motore-voto"></strong> <span id="motore-parole"></span></p>
 <ol aria-label="Best moves" class="righe" id="motore-righe"></ol>
@@ -74,7 +77,7 @@
 <div class="variante" hidden="" id="variante">
 <p>You are trying a variation</p>
 <div class="linea" id="variante-mosse"></div>
-<button id="torna-partita" type="button">Back to the game</button>
+<button class="azione torna-partita" type="button">Back to the game</button>
 </div>
 <div class="mosse" id="mosse"></div>
 <div class="andamento" hidden="" id="andamento">
@@ -106,6 +109,6 @@
 <script src="../../assets/js/pezzi.js?v=479aa77c"></script>
 <script src="../../assets/dati/partite.js?v=7ca328a4"></script>
 <script src="../../assets/js/motore.js?v=ad3214b6"></script>
-<script src="../../assets/js/visualizzatore.js?v=489cd6c2"></script>
+<script src="../../assets/js/visualizzatore.js?v=7ec70932"></script>
 </body>
 </html>
