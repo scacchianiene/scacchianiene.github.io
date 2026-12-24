@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Best games – S.V.A. Carnival Chess Trophy</title>
+<meta content="The best games of the S.V.A. Carnival Chess Trophy, Tivoli 2027, selected for the Best game prize, to replay on the board." name="description"/>
+<link href="https://scacchianiene.com/carnival-2027/en/partite-belle.html" rel="canonical"/>
+<link href="https://scacchianiene.com/carnival-2027/partite-belle.html" hreflang="it" rel="alternate"/>
+<link href="https://scacchianiene.com/carnival-2027/en/partite-belle.html" hreflang="en" rel="alternate"/>
+<link href="https://scacchianiene.com/carnival-2027/partite-belle.html" hreflang="x-default" rel="alternate"/>
+<link href="../../assets/css/stile.css?v=680a4760" rel="stylesheet"/>
+</head>
+<body id="inizio">
+<header class="barra">
+<div class="contenitore">
+<a class="marchio" href="index.html">S.V.A. Carnival Chess Trophy</a>
+<nav aria-label="Site sections">
+<a href="index.html">Tournament</a>
+<a href="ospitalita.html">Hotel &amp; travel</a>
+<a href="tivoli.html">Tivoli</a>
+<a href="turni.html">Rounds and results</a>
+<a href="partite.html">Games</a>
+<a aria-current="page" href="partite-belle.html">Best games</a>
+<a href="foto.html">Photos</a>
+<a class="iscriviti" href="https://vesus.org/event/QPYu9NN_">Register on Vesus</a>
+<div aria-label="Language" class="lingue" role="group"><a href="../partite-belle.html" hreflang="it" lang="it">IT</a><a aria-current="true" href="partite-belle.html" hreflang="en" lang="en">EN</a></div>
+</nav>
+</div>
+</header>
+<main>
+<div class="intestazione-pagina contenitore">
+<h1 class="titolo-pagina">Best games</h1>
+<p>The tournament games selected for the Best game prize. Choose one to replay it on the board.</p>
+</div>
+<div class="contenitore">
+<ol aria-label="Best games" class="galleria-partite" id="galleria"></ol>
+<p class="centrato" id="galleria-vuota">The games selected for the Best game prize will be published here on Sunday 7 February 2027, between the end of the last round and the award ceremony. In the meantime you can replay the others on the <a href="partite.html">Games</a> page.</p>
+</div>
+<div class="partite due" hidden="" id="visore">
+<section aria-label="Chessboard" class="tavolo">
+<div class="giocatore" id="giocatore-sopra"></div>
+<div class="campo">
+<div aria-hidden="true" class="barra-motore" hidden="" id="barra-motore"><div id="barra-bianco"></div></div>
+<div class="scacchiera" id="scacchiera" role="img"></div>
+</div>
+<div class="giocatore" id="giocatore-sotto"></div>
+<div class="comandi">
+<button aria-label="Go to the start" id="prima-mossa" type="button">|◀</button>
+<button aria-label="Previous move" id="indietro" type="button">◀</button>
+<button aria-label="Next move" id="avanti" type="button">▶</button>
+<button aria-label="Go to the end" id="fine" type="button">▶|</button>
+<button class="secondario" id="ruota" type="button">Flip board</button>
+</div>
+<p class="suggerimento">You can also use the ← → arrow keys.</p>
+</section>
+<section aria-label="Moves of the game" class="foglio">
+<h2 id="titolo-partita"></h2>
+<p class="dove" id="dove"></p>
+<div class="motore" hidden="" id="motore">
+<p class="suggerimento">Move the pieces on the board to try other moves.</p>
+<button aria-pressed="false" id="accendi-motore" type="button">Turn analysis on</button>
+<div hidden="" id="motore-dati">
+<p class="valutazione"><strong id="motore-voto"></strong> <span id="motore-parole"></span></p>
+<ol aria-label="Best moves" class="righe" id="motore-righe"></ol>
+<p class="suggerimento">Tap a move to see it on the board.</p>
+</div>
+<p hidden="" id="motore-errore">Analysis is not available on this device.</p>
+</div>
+<div class="variante" hidden="" id="variante">
+<p>You are trying a variation</p>
+<div class="linea" id="variante-mosse"></div>
+<button id="torna-partita" type="button">Back to the game</button>
+</div>
+<div class="mosse" id="mosse"></div>
+<div class="andamento" hidden="" id="andamento">
+<h3>How the game went</h3>
+<svg aria-label="Graph of how the game went" id="grafico" preserveaspectratio="none" role="img" viewbox="0 0 300 100"></svg>
+<p>The higher the light area, the better White stands. Tap the graph to jump to that point in the game.</p>
+</div>
+<p class="risultato" id="risultato"></p>
+<a class="scarica" href="#" id="scarica">Download the game in PGN</a>
+<p class="crediti">Chess piece design by Colin M.L. Burnett, under a free licence.</p>
+<p class="crediti">Analysis: <a href="https://github.com/nmrugg/stockfish.js">Stockfish 19</a>, free software under the GPL v3 licence.</p>
+</section>
+</div>
+</main>
+<footer class="piede">
+<a aria-label="Back to the top of the page" class="torna-su" href="#inizio" title="Back to the top of the page"></a>
+<div class="contenitore">
+<div class="loghi">
+<img alt="Italian Chess Federation" src="../../assets/img/fsi.jpg"/>
+<img alt="Lazio Regional Committee" src="../../assets/img/lazio.jpg"/>
+<img alt="Associated sports discipline recognised by CONI" src="../../assets/img/coni.jpg"/>
+<a href="https://www.scacco.it" rel="noopener" target="_blank"><img alt="Le Due Torri, everything for chess" src="../../assets/img/duetorri.jpg"/></a>
+</div>
+<p><strong>A.S.D. Scacchi Valle dell'Aniene</strong></p>
+<p>The association's official website: <a href="https://www.scacchianiene.it">www.scacchianiene.it</a></p>
+<p>Write to <a href="mailto:info@scacchianiene.it">info@scacchianiene.it</a></p>
+</div>
+</footer>
+<script src="../../assets/js/pezzi.js?v=479aa77c"></script>
+<script src="../../assets/dati/partite.js?v=6dd62fe4"></script>
+<script src="../../assets/dati/partite-belle.js?v=90a0e628"></script>
+<script src="../../assets/js/motore.js?v=ad3214b6"></script>
+<script src="../../assets/js/visualizzatore.js?v=c674f5b6"></script>
+</body>
+</html>

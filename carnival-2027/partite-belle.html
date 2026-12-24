@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le partite più belle – S.V.A. Carnival Chess Trophy</title>
+<meta name="description" content="Le partite più belle del S.V.A. Carnival Chess Trophy di Tivoli 2027, scelte per il premio Partita più bella e da rivedere sulla scacchiera.">
+<link rel="canonical" href="https://scacchianiene.com/carnival-2027/partite-belle.html">
+<link rel="alternate" hreflang="it" href="https://scacchianiene.com/carnival-2027/partite-belle.html">
+<link rel="alternate" hreflang="en" href="https://scacchianiene.com/carnival-2027/en/partite-belle.html">
+<link rel="alternate" hreflang="x-default" href="https://scacchianiene.com/carnival-2027/partite-belle.html">
+<link rel="stylesheet" href="../assets/css/stile.css?v=680a4760">
+</head>
+<body id="inizio">
+
+
+<header class="barra">
+  <div class="contenitore">
+    <a class="marchio" href="index.html">S.V.A. Carnival Chess Trophy</a>
+    <nav aria-label="Sezioni del sito">
+      <a href="index.html">Il torneo</a>
+      <a href="ospitalita.html">Ospitalità</a>
+      <a href="tivoli.html">Tivoli</a>
+      <a href="turni.html">Turni e risultati</a>
+      <a href="partite.html">Partite</a>
+      <a href="partite-belle.html" aria-current="page">Le più belle</a>
+      <a href="foto.html">Foto</a>
+      <a class="iscriviti" href="https://vesus.org/event/QPYu9NN_">Iscriviti su Vesus</a>
+      <div class="lingue" role="group" aria-label="Lingua"><a href="partite-belle.html" lang="it" hreflang="it" aria-current="true">IT</a><a href="en/partite-belle.html" lang="en" hreflang="en">EN</a></div>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="intestazione-pagina contenitore">
+    <h1 class="titolo-pagina">Le partite più belle</h1>
+    <p>Le partite del torneo scelte per il premio Partita più bella. Scegline una per rivederla sulla scacchiera.</p>
+  </div>
+
+  <div class="contenitore">
+    <ol class="galleria-partite" id="galleria" aria-label="Le partite più belle"></ol>
+    <p class="centrato" id="galleria-vuota">Le partite scelte per il premio Partita più bella saranno pubblicate qui domenica 7 febbraio 2027, tra la fine dell'ultimo turno e la premiazione. Intanto puoi rivedere le altre nella pagina <a href="partite.html">Partite</a>.</p>
+  </div>
+
+  <div class="partite due" id="visore" hidden>
+    <section class="tavolo" aria-label="Scacchiera">
+      <div class="giocatore" id="giocatore-sopra"></div>
+      <div class="campo">
+        <div class="barra-motore" id="barra-motore" aria-hidden="true" hidden><div id="barra-bianco"></div></div>
+        <div class="scacchiera" id="scacchiera" role="img"></div>
+      </div>
+      <div class="giocatore" id="giocatore-sotto"></div>
+      <div class="comandi">
+        <button type="button" id="prima-mossa" aria-label="Vai all'inizio">|◀</button>
+        <button type="button" id="indietro" aria-label="Mossa precedente">◀</button>
+        <button type="button" id="avanti" aria-label="Mossa successiva">▶</button>
+        <button type="button" id="fine" aria-label="Vai alla fine">▶|</button>
+        <button type="button" id="ruota" class="secondario">Ruota scacchiera</button>
+      </div>
+      <p class="suggerimento">Puoi usare anche le frecce ← → della tastiera.</p>
+    </section>
+
+    <section class="foglio" aria-label="Mosse della partita">
+      <h2 id="titolo-partita"></h2>
+      <p class="dove" id="dove"></p>
+      <div class="motore" id="motore" hidden>
+        <p class="suggerimento">Muovi i pezzi sulla scacchiera per provare altre mosse.</p>
+        <button type="button" id="accendi-motore" aria-pressed="false">Accendi l'analisi</button>
+        <div id="motore-dati" hidden>
+          <p class="valutazione"><strong id="motore-voto"></strong> <span id="motore-parole"></span></p>
+          <ol class="righe" id="motore-righe" aria-label="Mosse migliori"></ol>
+          <p class="suggerimento">Tocca una mossa per vederla sulla scacchiera.</p>
+        </div>
+        <p id="motore-errore" hidden>L'analisi non è disponibile su questo dispositivo.</p>
+      </div>
+      <div class="variante" id="variante" hidden>
+        <p>Stai provando una variante</p>
+        <div class="linea" id="variante-mosse"></div>
+        <button type="button" id="torna-partita">Torna alla partita</button>
+      </div>
+      <div class="mosse" id="mosse"></div>
+      <div class="andamento" id="andamento" hidden>
+        <h3>Andamento della partita</h3>
+        <svg id="grafico" viewBox="0 0 300 100" preserveAspectRatio="none" role="img" aria-label="Grafico dell'andamento della partita"></svg>
+        <p>Più sale la parte chiara, meglio sta il Bianco. Tocca il grafico per andare a quel punto della partita.</p>
+      </div>
+      <p class="risultato" id="risultato"></p>
+      <a class="scarica" id="scarica" href="#">Scarica la partita in PGN</a>
+      <p class="crediti">Disegno dei pezzi di Colin M.L. Burnett, con licenza libera.</p>
+      <p class="crediti">Analisi: <a href="https://github.com/nmrugg/stockfish.js">Stockfish 19</a>, programma libero con licenza GPL v3.</p>
+    </section>
+  </div>
+
+</main>
+
+<footer class="piede">
+  <a class="torna-su" href="#inizio" title="Torna all'inizio della pagina" aria-label="Torna all'inizio della pagina"></a>
+  <div class="contenitore">
+    <div class="loghi">
+      <img src="../assets/img/fsi.jpg" alt="Federazione Scacchistica Italiana">
+      <img src="../assets/img/lazio.jpg" alt="Comitato Regionale Lazio">
+      <img src="../assets/img/coni.jpg" alt="Disciplina sportiva associata riconosciuta dal CONI">
+      <a href="https://www.scacco.it" target="_blank" rel="noopener"><img src="../assets/img/duetorri.jpg" alt="Le Due Torri, tutto per gli scacchi"></a>
+    </div>
+    <p><strong>A.S.D. Scacchi Valle dell'Aniene</strong></p>
+    <p>Sito ufficiale dell'associazione: <a href="https://www.scacchianiene.it">www.scacchianiene.it</a></p>
+    <p>Scrivi a <a href="mailto:info@scacchianiene.it">info@scacchianiene.it</a></p>
+  </div>
+</footer>
+<script src="../assets/js/pezzi.js?v=479aa77c"></script>
+<script src="../assets/dati/partite.js?v=6dd62fe4"></script>
+<script src="../assets/dati/partite-belle.js?v=90a0e628"></script>
+<script src="../assets/js/motore.js?v=ad3214b6"></script>
+<script src="../assets/js/visualizzatore.js?v=c674f5b6"></script>
+</body>
+</html>

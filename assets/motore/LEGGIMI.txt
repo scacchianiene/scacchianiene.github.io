@@ -1,0 +1,3 @@
+Stockfish.js 19.0.2, versione "lite single-threaded", non modificata.
+Autori: Nathan Rugg / Chess.com (Stockfish.js) e gli autori di Stockfish. Licenza: GNU GPL v3 (LICENZA-GPLv3.txt).
+Codice sorgente: https://github.com/nmrugg/stockfish.js/tree/v19.0.2 e https://github.com/official-stockfish/Stockfish
