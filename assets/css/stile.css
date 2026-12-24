@@ -399,3 +399,42 @@ html { scroll-behavior: smooth; }
 @media (max-width: 60rem) { .partite.due { grid-template-columns: minmax(0, 1fr); scroll-margin-top: 0; } }
 @media (max-width: 34rem) { .galleria-partite { grid-template-columns: 1fr 1fr; gap: 0.8rem; } .carta { padding: 0.5rem; } .carta .chi { font-size: 0.95rem; } }
 @media (max-width: 34rem) { .azioni-scacchiera { gap: 0.4rem; } .azioni-scacchiera .azione { font-size: 0.95rem; padding-inline: 0.3rem; white-space: nowrap; } }
+
+/* ---------- Partite sul telefono: scacchiera, comandi e linee del motore insieme nello schermo ---------- */
+/* Le due colonne "tavolo" e "foglio" si sciolgono in una sola, cosi' il motore puo' stare subito sotto i comandi. */
+@media (max-width: 60rem) {
+  .partite { gap: 0; }
+  .partite .tavolo, .partite .foglio { display: contents; }
+  .partite .tavolo > *, .partite .foglio > * { order: 3; width: 100%; max-width: 34rem; margin-inline: auto; }
+  .partite .tavolo > * { order: 1; }
+  .partite .foglio > .motore, .partite .foglio > .variante { order: 2; }
+  .partite .foglio > .scarica { width: auto; margin-inline: 0; justify-self: start; }
+  .partite .elenco { order: 4; margin-top: 2rem; width: 100%; max-width: 34rem; margin-inline: auto; }
+  .partite .tavolo > .suggerimento { display: none; }
+  .partite .comandi { margin-top: 0.3rem; gap: 0.3rem; flex-wrap: nowrap; }
+  .partite .comandi button { min-width: 0; flex: 1 1 2.7rem; padding: 0.5rem 0.2rem; font-size: 0.95rem; white-space: nowrap; }
+  .partite .comandi button.secondario { flex: 1 1 8.6rem; }
+  .partite .motore { border-top: 0; padding: 0.4rem 0 0.8rem; display: flex; flex-direction: column; }
+  .partite .motore > .suggerimento { order: 2; margin: 0.4rem 0 0; }
+  .partite .motore .valutazione { margin: 0; line-height: 1.3; }
+  .partite .righe { margin-top: 0.2rem; min-height: 6rem; }
+  .partite .righe li { height: 2rem; line-height: 2rem; }
+  .partite .foglio > h2 { margin-top: 1rem; }
+}
+/* Telefono in orizzontale: scacchiera a sinistra, alta quanto lo schermo, e linee del motore accanto */
+@media (orientation: landscape) and (max-height: 32rem) {
+  .barra { position: static; }
+  .partite, .partite.due { grid-template-columns: calc(100vh - 4.6rem) minmax(0, 1fr); gap: 0 1rem; width: min(100% - 1.5rem, 84rem); }
+  .partite .tavolo, .partite .foglio { display: block; max-width: none; margin: 0; }
+  .partite .tavolo { order: 1; }
+  .partite .foglio { order: 2; display: flex; flex-direction: column; }
+  .partite .tavolo > *, .partite .foglio > * { order: 3; max-width: none; }
+  .partite .foglio > .motore { order: 1; padding-top: 0; }
+  .partite .foglio > .variante { order: 2; }
+  .partite .foglio > .scarica { align-self: flex-start; }
+  .partite .elenco { order: 3; grid-column: 1 / -1; max-width: none; }
+  .partite .azioni-scacchiera .azione { font-size: 0.82rem; padding: 0.45rem 0.2rem; white-space: nowrap; }
+  .partite .comandi button { font-size: 0.8rem; }
+  .partite .comandi button.secondario { flex-basis: 6.5rem; }
+  .partite .tavolo .giocatore { padding: 0.1rem; font-size: 0.85rem; }
+}
