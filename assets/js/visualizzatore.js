@@ -170,7 +170,13 @@
     });
   }
 
+  // Sul telefono le mosse stanno su una riga che scorre: porta al centro quella corrente.
+  function centra(riga, b) {
+    riga.scrollLeft = b ? b.offsetLeft - riga.offsetLeft - (riga.clientWidth - b.offsetWidth) / 2 : 0;
+  }
+
   function segnaMossa() {
+    centra(elMosse, elMosse.querySelectorAll("button")[passo - 1]);
     var bottoni = elMosse.querySelectorAll("button");
     Array.prototype.forEach.call(bottoni, function (b, i) {
       if (i === passo - 1) {
@@ -237,6 +243,7 @@
       b.addEventListener("click", function () { variante.k = i + 1; aggiorna(); });
       dove.appendChild(b);
     });
+    centra(dove, dove.querySelectorAll("button")[variante.k - 1]);
   }
 
   /* ---- Muovere i pezzi: tocco sul pezzo e poi sulla casa, oppure trascinamento con il mouse ---- */
@@ -443,7 +450,11 @@
     elAccendi.addEventListener("click", function () {
       document.getElementById("motore-errore").hidden = true;
       if (Motore.acceso()) { Motore.spegni(); ricorda("no"); }
-      else { Motore.accendi(); mostraAlMotore(); ricorda("si"); }
+      else {
+        Motore.accendi(); mostraAlMotore(); ricorda("si");
+        // Telefono in verticale: porta la scacchiera in alto, cosi' sotto si vedono partita e varianti
+        if (window.matchMedia("(max-width: 60rem) and (orientation: portrait)").matches) document.getElementById("giocatore-sopra").scrollIntoView();
+      }
       scriviMotore();
     });
     document.getElementById("grafico").addEventListener("click", function (e) {
