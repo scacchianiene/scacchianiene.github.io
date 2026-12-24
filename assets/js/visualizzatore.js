@@ -103,6 +103,47 @@
       });
     });
     elScacchiera.setAttribute("aria-label", descriviPosizione());
+    animaMossa(disegnata, posizione);
+    disegnata = posizione;
+  }
+
+  /* Movimento fluido: la scacchiera e' gia' nella posizione nuova; i pezzi che hanno cambiato casa partono
+     da quella vecchia e scorrono fino alla nuova. Vale avanti, indietro, per arrocco, presa e promozione.
+     Nei salti di piu' mosse (inizio, fine, clic su una mossa lontana) la posizione cambia subito. */
+  var disegnata = null;      // posizione che era sulla scacchiera: { casa: pezzo }
+  var gia = null;            // casa del pezzo appena lasciato con il mouse: e' gia' arrivato, non si muove
+  var DURATA = 260;          // millesimi di secondo
+  function animaMossa(prima, dopo) {
+    var posato = gia; gia = null;
+    if (!prima || !elScacchiera.animate || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var partite_ = Object.keys(prima).filter(function (c) { return dopo[c] !== prima[c]; });
+    var arrivi = Object.keys(dopo).filter(function (c) { return prima[c] !== dopo[c]; });
+    if (!arrivi.length || arrivi.length > 2 || partite_.length > 2) return;
+    function chiaro(p) { return p < "a"; }
+    var coppie = [];
+    // Prima lo stesso pezzo, poi lo stesso colore (pedone che promuove, o promozione annullata tornando indietro)
+    [function (x, y) { return x === y; }, function (x, y) { return chiaro(x) === chiaro(y) && /p/i.test(x + y); }].forEach(function (uguali) {
+      arrivi.slice().forEach(function (a) {
+        var da = partite_.filter(function (d) { return uguali(prima[d], dopo[a]); })[0];
+        if (!da) return;
+        coppie.push([da, a]);
+        partite_.splice(partite_.indexOf(da), 1); arrivi.splice(arrivi.indexOf(a), 1);
+      });
+    });
+    coppie.forEach(function (m) {
+      if (m[1] === posato) return;
+      var da = casaDi(m[0]), a = casaDi(m[1]), svg = a.querySelector("svg");
+      // Il pezzo preso resta visibile finche' quello che lo prende non arriva
+      var preso = prima[m[1]];
+      if (preso && chiaro(preso) !== chiaro(dopo[m[1]])) {
+        a.insertAdjacentHTML("beforeend", '<svg class="preso" viewBox="0 0 45 45" aria-hidden="true">' + pezzi[preso] + "</svg>");
+        var fantasma = a.lastChild;
+        fantasma.animate([{ opacity: 1 }, { opacity: 1, offset: 0.7 }, { opacity: 0 }], { duration: DURATA, fill: "forwards" }).onfinish = function () { fantasma.remove(); };
+      }
+      svg.style.zIndex = 4;
+      svg.animate([{ transform: "translate(" + (da.offsetLeft - a.offsetLeft) + "px," + (da.offsetTop - a.offsetTop) + "px)" }, { transform: "none" }],
+        { duration: DURATA, easing: "cubic-bezier(0.25, 0.1, 0.25, 1)" }).onfinish = function () { svg.style.zIndex = ""; };
+    });
   }
 
   function descriviPosizione() {
@@ -252,7 +293,10 @@
     var t = trascino; trascino = null;
     var sotto = document.elementFromPoint(e.clientX, e.clientY), c = sotto && sotto.closest("#scacchiera .casa");
     t.svg.removeAttribute("style"); t.svg.parentNode.style.zIndex = "";
-    if (c && c.dataset.casa !== t.da && muovi(t.da, c.dataset.casa)) appenaScelta = false;
+    if (c && c.dataset.casa !== t.da) {
+      gia = c.dataset.casa;
+      if (muovi(t.da, c.dataset.casa)) appenaScelta = false; else gia = null;
+    }
   });
   document.addEventListener("pointercancel", function () { if (trascino) { trascino = null; aggiorna(); } });
   elScacchiera.addEventListener("click", function (e) {
@@ -280,7 +324,7 @@
   }
 
   function apri(p) {
-    corrente = p; passo = 0;
+    corrente = p; passo = 0; disegnata = null;   // partita nuova: nessuna animazione
     document.getElementById("titolo-partita").textContent = p.bianco + " – " + p.nero;
     document.getElementById("dove").textContent = [L(p, "evento"), p.open, turnoN(p.turno), p.data].filter(Boolean).join(", ");
     document.getElementById("risultato").textContent = p.risultato;
