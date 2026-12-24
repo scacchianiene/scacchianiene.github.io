@@ -8,7 +8,8 @@
   var EN = document.documentElement.lang === "en";
   function T(it, en) { return EN ? en : it; }
   function L(o, k) { return EN && o[k + "_en"] ? o[k + "_en"] : o[k]; }
-  function turnoN(n) { return EN ? "round " + n : n + "° turno"; }
+  // Turno 0: partita dimostrativa, fuori dai turni del torneo (nessuna scritta di turno)
+  function turnoN(n) { return !n ? "" : EN ? "round " + n : n + "° turno"; }
   // In inglese le iniziali dei pezzi cambiano: C A T D R diventano N B R Q K.
   var PEZZI_EN = { C: "N", A: "B", T: "R", D: "Q", R: "K" };
   function mossa(m) { return EN ? m.replace(/[CATDR]/g, function (c) { return PEZZI_EN[c]; }) : m; }
@@ -27,6 +28,15 @@
   var elLista = document.getElementById("lista");
   var elCerca = document.getElementById("cerca");
   var elScelta = document.getElementById("scelta-turno");
+  // Partita dimostrativa (turno 0): si vede solo finche' non c'e' nessuna partita del torneo, con la sua frase in cima.
+  var delTorneo = partite.filter(function (p) { return p.turno; });
+  if (delTorneo.length) {
+    var richiestaDemo = new URLSearchParams(window.location.search).get("p");
+    partite = partite.filter(function (p) { return p.turno || p.id === richiestaDemo; });
+  } else if (partite.length && document.getElementById("frase-attesa")) {
+    document.getElementById("frase-attesa").hidden = false;
+    document.getElementById("frase-partite").hidden = true;
+  }
   // Pagina "Le partite piu' belle": al posto dell'elenco c'e' una galleria con le sole partite scelte,
   // elencate per id in assets/dati/partite-belle.js.
   var elGalleria = document.getElementById("galleria");
