@@ -1,7 +1,7 @@
 /* Iscritti al torneo, letti da Vesus. Solo dati pubblici: nome, titolo, Elo, federazione, provincia.
    Mai telefono, email, anno di nascita o pagamenti. */
 window.ISCRITTI = {
-  aggiornato: "23 dicembre 2026", aggiornato_en: "23 December 2026",
+  aggiornato: "24 dicembre 2026", aggiornato_en: "24 December 2026",
   open: [
     { nome: "Open A", fascia: "ELO ≥ 1900", giocatori: [
       { nome: "Bogacheva Nikol", titolo: "WCM", elo: 1906, fed: "ITA", prov: "RM" },
@@ -34,11 +34,14 @@ window.ISCRITTI = {
       { nome: "Baruzzi Leonardo", titolo: "", elo: 1453, fed: "ITA", prov: "RM" },
       { nome: "Basilico Pierpaolo", titolo: "3N", elo: 1513, fed: "ITA", prov: "RM" },
       { nome: "Buffoni Emilia", titolo: "2N", elo: 1556, fed: "ITA", prov: "RM" },
+      { nome: "Calabrese Riccardo", titolo: "", elo: 1399, fed: "ITA", prov: "RM" },
       { nome: "Cassanese Gianluca", titolo: "", elo: 1399, fed: "ITA", prov: "RM" },
       { nome: "Cavinato Ermes", titolo: "2N", elo: 1632, fed: "ITA", prov: "SP" },
       { nome: "Chelaru Edoardo George", titolo: "", elo: 1399, fed: "ITA", prov: "RM" },
+      { nome: "Di Berardo Jacopo", titolo: "3N", elo: 1569, fed: "ITA", prov: "TE" },
       { nome: "Di Nardo Giuseppe", titolo: "3N", elo: 1480, fed: "ITA", prov: "RM" },
       { nome: "Dogariu Claudia", titolo: "", elo: 1441, fed: "ITA", prov: "RM" },
+      { nome: "Drudi Matteo", titolo: "2N", elo: 1620, fed: "ITA", prov: "FC" },
       { nome: "Franceschi Matteo", titolo: "2N", elo: 1604, fed: "ITA", prov: "RM" },
       { nome: "Ichim William", titolo: "2N", elo: 1473, fed: "ITA", prov: "LT" },
       { nome: "Liani Carlo", titolo: "3N", elo: 1552, fed: "ITA", prov: "RM" },
