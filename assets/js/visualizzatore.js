@@ -15,6 +15,22 @@
   function mossa(m) { return EN ? m.replace(/[CATDR]/g, function (c) { return PEZZI_EN[c]; }) : m; }
 
   var partite = window.PARTITE || [];
+  // Partite famose (assets/dati/partite-famose.js, solo nella pagina Partite): se ne aggiunge una come
+  // dimostrativa (turno 0), quella del giorno. Cambia da sola ogni 2 giorni, a mezzanotte ora di Roma.
+  // Con ?p=... si apre quella indicata, cosi' i collegamenti gia' condivisi restano validi.
+  (function () {
+    var famose = window.PARTITE_FAMOSE || [];
+    if (!famose.length) return;
+    var oggi;
+    try { oggi = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Rome", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date()); }
+    catch (e) { oggi = new Date().toISOString().slice(0, 10); }
+    var giorni = Math.round((Date.parse(oggi) - Date.parse(window.PARTITE_FAMOSE_DAL)) / 86400000) || 0;
+    var indice = Math.floor(Math.max(0, giorni) / 2) % famose.length;
+    var chiesta = new URLSearchParams(window.location.search).get("p");
+    var p = famose.filter(function (f) { return f.id === chiesta; })[0] || famose[indice];
+    if (EN && p.nero_en) p.nero = p.nero_en;
+    partite = partite.concat([p]);
+  })();
   var pezzi = window.PEZZI || {};
   var corrente = null;      // partita aperta
   var passo = 0;            // 0 = posizione iniziale, n = dopo la n-esima semimossa
