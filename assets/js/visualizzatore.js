@@ -16,15 +16,17 @@
 
   var partite = window.PARTITE || [];
   // Partite famose (assets/dati/partite-famose.js, solo nella pagina Partite): se ne aggiunge una come
-  // dimostrativa (turno 0), quella del giorno. Cambia da sola ogni 2 giorni, a mezzanotte ora di Roma.
+  // dimostrativa (turno 0), quella del giorno. Cambia da sola ogni 2 giorni, all'ora PARTITE_FAMOSE_ORA (ora di Roma).
   // Con ?p=... si apre quella indicata, cosi' i collegamenti gia' condivisi restano validi.
   (function () {
     var famose = window.PARTITE_FAMOSE || [];
     if (!famose.length) return;
-    var oggi;
-    try { oggi = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Rome", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date()); }
+    var oggi, ora = "23:59";
+    try { oggi = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Rome", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+      ora = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Rome", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(new Date()); }
     catch (e) { oggi = new Date().toISOString().slice(0, 10); }
     var giorni = Math.round((Date.parse(oggi) - Date.parse(window.PARTITE_FAMOSE_DAL)) / 86400000) || 0;
+    if (ora < (window.PARTITE_FAMOSE_ORA || "00:00")) giorni -= 1;   // prima di quell'ora vale ancora il giorno prima
     var indice = Math.floor(Math.max(0, giorni) / 2) % famose.length;
     var chiesta = new URLSearchParams(window.location.search).get("p");
     var p = famose.filter(function (f) { return f.id === chiesta; })[0] || famose[indice];
