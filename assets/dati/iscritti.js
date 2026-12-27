@@ -1,13 +1,14 @@
 /* Iscritti al torneo, letti da Vesus. Solo dati pubblici: nome, titolo, Elo, federazione, provincia.
    Mai telefono, email, anno di nascita o pagamenti. */
 window.ISCRITTI = {
-  aggiornato: "25 dicembre 2026", aggiornato_en: "25 December 2026",
+  aggiornato: "27 dicembre 2026", aggiornato_en: "27 December 2026",
   open: [
     { nome: "Open A", fascia: "ELO ≥ 1900", giocatori: [
       { nome: "Bogacheva Nikol", titolo: "WCM", elo: 1906, fed: "ITA", prov: "RM" },
       { nome: "Ciampi Vincenzo", titolo: "FM", elo: 1922, fed: "ITA", prov: "RM" },
       { nome: "Cobas Ferrer Dayamy", titolo: "WCM", elo: 1912, fed: "ITA", prov: "RM" },
       { nome: "D Andrea Stefano", titolo: "CN", elo: 1969, fed: "ITA", prov: "PG" },
+      { nome: "Di Resta Flavio", titolo: "1N", elo: 1897, fed: "ITA", prov: "RM" },
       { nome: "Lelli Adriano", titolo: "CM", elo: 2215, fed: "ITA", prov: "RM" },
       { nome: "Manni Cristian", titolo: "CN", elo: 2003, fed: "ITA", prov: "RM" },
       { nome: "Proietti Cobas Jorge", titolo: "FM", elo: 2255, fed: "ITA", prov: "RM" },
@@ -35,6 +36,7 @@ window.ISCRITTI = {
       { nome: "Basilico Pierpaolo", titolo: "3N", elo: 1513, fed: "ITA", prov: "RM" },
       { nome: "Buffoni Emilia", titolo: "2N", elo: 1556, fed: "ITA", prov: "RM" },
       { nome: "Calabrese Riccardo", titolo: "", elo: 1399, fed: "ITA", prov: "RM" },
+      { nome: "Cardelli Elettra", titolo: "2N", elo: 1478, fed: "ITA", prov: "PT" },
       { nome: "Caruso Stefano", titolo: "2N", elo: 1604, fed: "ITA", prov: "RM" },
       { nome: "Cassanese Gianluca", titolo: "", elo: 1399, fed: "ITA", prov: "RM" },
       { nome: "Cavinato Ermes", titolo: "2N", elo: 1632, fed: "ITA", prov: "SP" },
@@ -44,6 +46,8 @@ window.ISCRITTI = {
       { nome: "Dogariu Claudia", titolo: "", elo: 1441, fed: "ITA", prov: "RM" },
       { nome: "Drudi Matteo", titolo: "2N", elo: 1620, fed: "ITA", prov: "FC" },
       { nome: "Franceschi Matteo", titolo: "2N", elo: 1604, fed: "ITA", prov: "RM" },
+      { nome: "Gabrieli Samuele", titolo: "2N", elo: 1691, fed: "ITA", prov: "RM" },
+      { nome: "Gagliardi Marco", titolo: "2N", elo: 1688, fed: "ITA", prov: "RM" },
       { nome: "Ichim William", titolo: "2N", elo: 1473, fed: "ITA", prov: "LT" },
       { nome: "Liani Carlo", titolo: "3N", elo: 1552, fed: "ITA", prov: "RM" },
       { nome: "Liberatore Pietro", titolo: "3N", elo: 1540, fed: "ITA", prov: "AQ" },
