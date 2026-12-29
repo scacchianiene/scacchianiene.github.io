@@ -1,7 +1,7 @@
 /* Iscritti al torneo, letti da Vesus. Solo dati pubblici: nome, titolo, Elo, federazione, provincia.
    Mai telefono, email, anno di nascita o pagamenti. */
 window.ISCRITTI = {
-  aggiornato: "27 dicembre 2026", aggiornato_en: "27 December 2026",
+  aggiornato: "29 dicembre 2026", aggiornato_en: "29 December 2026",
   open: [
     { nome: "Open A", fascia: "ELO ≥ 1900", giocatori: [
       { nome: "Bogacheva Nikol", titolo: "WCM", elo: 1906, fed: "ITA", prov: "RM" },
@@ -59,7 +59,8 @@ window.ISCRITTI = {
       { nome: "Sgrignuoli Giordano", titolo: "2N", elo: 1649, fed: "ITA", prov: "RM" },
       { nome: "Sinesi Samuele", titolo: "", elo: 1399, fed: "ITA", prov: "RM" },
       { nome: "Soldano Michele", titolo: "3N", elo: 1500, fed: "ITA", prov: "RM" },
-      { nome: "Spadone Daniele", titolo: "3N", elo: 1547, fed: "ITA", prov: "RM" }
+      { nome: "Spadone Daniele", titolo: "3N", elo: 1547, fed: "ITA", prov: "RM" },
+      { nome: "Stupak Andrii", titolo: "3N", elo: 1597, fed: "ITA", prov: "TE" }
     ] }
   ]
 };
