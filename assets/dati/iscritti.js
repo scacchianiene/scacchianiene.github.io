@@ -1,10 +1,11 @@
 /* Iscritti al torneo, letti da Vesus. Solo dati pubblici: nome, titolo, Elo, federazione, provincia.
    Mai telefono, email, anno di nascita o pagamenti. */
 window.ISCRITTI = {
-  aggiornato: "29 dicembre 2026", aggiornato_en: "29 December 2026",
+  aggiornato: "31 dicembre 2026", aggiornato_en: "31 December 2026",
   open: [
     { nome: "Open A", fascia: "ELO ≥ 1900", giocatori: [
       { nome: "Bogacheva Nikol", titolo: "WCM", elo: 1906, fed: "ITA", prov: "RM" },
+      { nome: "Caporali Pietro", titolo: "1N", elo: 1900, fed: "ITA", prov: "FI" },
       { nome: "Ciampi Vincenzo", titolo: "FM", elo: 1922, fed: "ITA", prov: "RM" },
       { nome: "Cobas Ferrer Dayamy", titolo: "WCM", elo: 1912, fed: "ITA", prov: "RM" },
       { nome: "D Andrea Stefano", titolo: "CN", elo: 1969, fed: "ITA", prov: "PG" },
@@ -19,6 +20,7 @@ window.ISCRITTI = {
       { nome: "Buffoni Luca", titolo: "1N", elo: 1957, fed: "ITA", prov: "RM" },
       { nome: "De Angelis Nico", titolo: "2N", elo: 1772, fed: "ITA", prov: "RM" },
       { nome: "De Luzi Roberto", titolo: "1N", elo: 1767, fed: "ITA", prov: "RM" },
+      { nome: "Drudi Matteo", titolo: "2N", elo: 1620, fed: "ITA", prov: "FC" },
       { nome: "Irazza Nico", titolo: "1N", elo: 1804, fed: "ITA", prov: "RM" },
       { nome: "Marino Alessandro Fabio", titolo: "1N", elo: 1740, fed: "ITA", prov: "RM" },
       { nome: "Marino Fabio", titolo: "1N", elo: 1772, fed: "ITA", prov: "RM" },
@@ -27,7 +29,8 @@ window.ISCRITTI = {
       { nome: "Moretti Lorenzo", titolo: "1N", elo: 1836, fed: "ITA", prov: "CA" },
       { nome: "Proietti Giorgio", titolo: "1N", elo: 1859, fed: "ITA", prov: "RM" },
       { nome: "Reazul Haq Ratul", titolo: "2N", elo: 1712, fed: "ITA", prov: "RM" },
-      { nome: "Vellone Andrea", titolo: "1N", elo: 1731, fed: "ITA", prov: "RM" }
+      { nome: "Vellone Andrea", titolo: "1N", elo: 1731, fed: "ITA", prov: "RM" },
+      { nome: "Wijegunarathne M Tashmika Induwa", titolo: "", elo: 1762, fed: "SRI", prov: "" }
     ] },
     { nome: "Open C", fascia: "ELO < 1700", giocatori: [
       { nome: "Abramowicz Patrik", titolo: "", elo: 1418, fed: "POL", prov: "RM" },
@@ -44,7 +47,6 @@ window.ISCRITTI = {
       { nome: "Di Berardo Jacopo", titolo: "3N", elo: 1569, fed: "ITA", prov: "TE" },
       { nome: "Di Nardo Giuseppe", titolo: "3N", elo: 1480, fed: "ITA", prov: "RM" },
       { nome: "Dogariu Claudia", titolo: "", elo: 1441, fed: "ITA", prov: "RM" },
-      { nome: "Drudi Matteo", titolo: "2N", elo: 1620, fed: "ITA", prov: "FC" },
       { nome: "Franceschi Matteo", titolo: "2N", elo: 1604, fed: "ITA", prov: "RM" },
       { nome: "Gabrieli Samuele", titolo: "2N", elo: 1691, fed: "ITA", prov: "RM" },
       { nome: "Gagliardi Marco", titolo: "2N", elo: 1688, fed: "ITA", prov: "RM" },
