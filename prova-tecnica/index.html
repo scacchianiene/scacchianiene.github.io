@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<base href="../carnival-2027/">
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prova tecnica</title>
+<meta name="description" content="Le partite del S.V.A. Carnival Chess Trophy di Tivoli 2027, da rivedere mossa per mossa sulla scacchiera.">
+<link rel="stylesheet" href="../assets/css/stile.css?v=c7239397">
+</head>
+<body id="inizio">
+
+
+<header class="barra">
+  <div class="contenitore">
+    <a class="marchio" href="index.html">S.V.A. Carnival Chess Trophy</a>
+    <nav aria-label="Sezioni del sito">
+      <a href="index.html">Il torneo</a>
+      <a href="ospitalita.html">Ospitalità</a>
+      <a href="tivoli.html">Tivoli</a>
+      <a href="turni.html">Turni e risultati</a>
+      <a href="partite.html" aria-current="page">Partite</a>
+      <a href="partite-belle.html">Le più belle</a>
+      <a href="foto.html">Foto</a>
+      <a class="iscriviti" href="https://vesus.org/event/QPYu9NN_">Iscriviti su Vesus</a>
+      <div class="lingue" role="group" aria-label="Lingua"><a href="partite.html" lang="it" hreflang="it" aria-current="true">IT</a><a href="en/partite.html" lang="en" hreflang="en">EN</a></div>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="intestazione-pagina contenitore">
+    <h1 class="titolo-pagina">Prova tecnica</h1>
+    <p id="frase-partite">Pagina di prova con partite famose. Non fa parte del torneo e sarà tolta.</p>
+    <p id="frase-attesa" hidden>In attesa delle partite del torneo, rivedi una delle partite più famose della storia.</p>
+  </div>
+
+  <div class="scelta-turno contenitore" id="scelta-turno" role="group" aria-label="Scegli il turno"></div>
+
+  <div class="partite">
+    <section class="elenco" aria-label="Elenco delle partite">
+      <label for="cerca">Cerca per giocatore o open</label>
+      <input type="search" id="cerca" autocomplete="off">
+      <ol id="lista"></ol>
+    </section>
+
+    <section class="tavolo" aria-label="Scacchiera">
+      <div class="azioni-scacchiera" id="azioni-scacchiera" hidden>
+        <button type="button" class="azione" id="accendi-motore" aria-pressed="false">Avvia il motore</button>
+        <button type="button" class="azione torna-partita" id="torna-sopra" hidden>Torna alla partita</button>
+      </div>
+      <div class="giocatore" id="giocatore-sopra"></div>
+      <div class="campo">
+        <div class="barra-motore" id="barra-motore" aria-hidden="true" hidden><div id="barra-bianco"></div></div>
+        <div class="scacchiera" id="scacchiera" role="img"></div>
+      </div>
+      <div class="giocatore" id="giocatore-sotto"></div>
+      <div class="comandi">
+        <button type="button" id="prima-mossa" aria-label="Vai all'inizio">|◀</button>
+        <button type="button" id="indietro" aria-label="Mossa precedente">◀</button>
+        <button type="button" id="avanti" aria-label="Mossa successiva">▶</button>
+        <button type="button" id="fine" aria-label="Vai alla fine">▶|</button>
+        <button type="button" id="ruota" class="secondario">Ruota scacchiera</button>
+      </div>
+      <p class="suggerimento">Puoi usare anche le frecce ← → della tastiera.</p>
+    </section>
+
+    <section class="foglio" aria-label="Mosse della partita">
+      <h2 id="titolo-partita"></h2>
+      <p class="dove" id="dove"></p>
+      <div class="motore" id="motore" hidden>
+        <p class="suggerimento">Muovi i pezzi sulla scacchiera per provare altre mosse.</p>
+        <div id="motore-dati" hidden>
+          <p class="valutazione"><strong id="motore-voto"></strong> <span id="motore-parole"></span></p>
+          <ol class="righe" id="motore-righe" aria-label="Mosse migliori"></ol>
+          <p class="suggerimento">Tocca una mossa per vederla sulla scacchiera.</p>
+        </div>
+        <p id="motore-errore" hidden>L'analisi non è disponibile su questo dispositivo.</p>
+      </div>
+      <div class="variante" id="variante" hidden>
+        <p>Stai provando una variante</p>
+        <div class="linea" id="variante-mosse"></div>
+        <button type="button" class="azione torna-partita">Torna alla partita</button>
+      </div>
+      <div class="mosse" id="mosse"></div>
+      <div class="andamento" id="andamento" hidden>
+        <h3>Andamento della partita</h3>
+        <svg id="grafico" viewBox="0 0 300 100" preserveAspectRatio="none" role="img" aria-label="Grafico dell'andamento della partita"></svg>
+        <p>Più sale la parte chiara, meglio sta il Bianco. Tocca il grafico per andare a quel punto della partita.</p>
+      </div>
+      <p class="risultato" id="risultato"></p>
+      <a class="scarica" id="scarica" href="#">Scarica la partita in PGN</a>
+      <p class="crediti">Disegno dei pezzi di Colin M.L. Burnett, con licenza libera.</p>
+      <p class="crediti">Analisi: <a href="https://github.com/nmrugg/stockfish.js">Stockfish 19</a>, programma libero con licenza GPL v3.</p>
+    </section>
+  </div>
+
+</main>
+
+<footer class="piede">
+  <a class="torna-su" href="#inizio" title="Torna all'inizio della pagina" aria-label="Torna all'inizio della pagina"></a>
+  <div class="contenitore">
+    <div class="loghi">
+      <img src="../assets/img/fsi.jpg" alt="Federazione Scacchistica Italiana">
+      <img src="../assets/img/lazio.jpg" alt="Comitato Regionale Lazio">
+      <img src="../assets/img/coni.jpg" alt="Disciplina sportiva associata riconosciuta dal CONI">
+      <a href="https://www.scacco.it" target="_blank" rel="noopener"><img src="../assets/img/duetorri.jpg" alt="Le Due Torri, tutto per gli scacchi"></a>
+    </div>
+    <p><strong>A.S.D. Scacchi Valle dell'Aniene</strong></p>
+    <p>Sito ufficiale dell'associazione: <a href="https://www.scacchianiene.it">www.scacchianiene.it</a></p>
+    <p>Scrivi a <a href="mailto:info@scacchianiene.it">info@scacchianiene.it</a></p>
+  </div>
+</footer>
+<script src="../assets/js/pezzi.js?v=479aa77c"></script>
+<script src="../prova-tecnica/partite.js?v=1"></script>
+<script src="../assets/dati/partite-famose.js?v=619d76e3"></script>
+<script src="../assets/js/motore.js?v=ad3214b6"></script>
+<script src="../assets/js/visualizzatore.js?v=2793d372"></script>
+</body>
+</html>
