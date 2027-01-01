@@ -148,6 +148,8 @@ table.accoppiamenti .num { width: 3rem; color: var(--oro); font-weight: 700; }
 table.accoppiamenti .ris { text-align: center; font-weight: 700; white-space: nowrap; font-family: var(--titolo); font-size: 1.15rem; color: var(--inchiostro); }
 table.accoppiamenti .elo { color: var(--oro); font-size: 0.9rem; margin-left: 0.4rem; }
 table.accoppiamenti .vince { font-weight: 700; }
+table.accoppiamenti .senza { font-style: italic; }
+table.accoppiamenti .guarda { display: none; }
 table.accoppiamenti a.apri { display: inline-block; white-space: nowrap; font-size: 0.9rem; font-weight: 700; text-decoration: none; border: 2px solid var(--bordeaux); padding: 0.2rem 0.6rem; border-radius: 2px; }
 table.accoppiamenti a.apri:hover { background: var(--bordeaux); color: var(--avorio); }
 .in-attesa { text-align: center; padding: 2rem 1rem; border: 2px dashed var(--oro); max-width: 40rem; margin: 1rem auto 2.5rem; }
@@ -220,6 +222,8 @@ table.accoppiamenti a.apri:hover { background: var(--bordeaux); color: var(--avo
   .piede { background-size: 9rem auto; padding-bottom: 9rem; }
   table.accoppiamenti .elo { display: block; margin-left: 0; }
   table.accoppiamenti th, table.accoppiamenti td { padding: 0.45rem 0.35rem; font-size: 0.93rem; }
+  table.accoppiamenti .col-partita { display: none; }
+  table.accoppiamenti .guarda { display: block; margin-top: 0.3rem; font-family: "Helvetica Neue", Arial, sans-serif; }
 }
 
 /* ---------- Struttura a più pagine (seconda bozza) ---------- */

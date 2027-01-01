@@ -25,19 +25,38 @@
     return td;
   }
 
+  // Diciture come su Vesus. Chi non ha un avversario nel turno: la dicitura prende il posto del Nero, i punti stanno nel risultato
+  function senzaAvversario(a) {
+    return a.senza === "bye" ? "Bye" : T("Non abbinato", "Not paired");
+  }
+
+  function collegamento(a, testo) {
+    return el("a", { class: "apri", href: "partite.html?p=" + encodeURIComponent(a.partita), testo: testo });
+  }
+
+  function risultato(a) {
+    // Forfeit: la F accanto ai punti, 1F-0F
+    var td = el("td", { class: "ris", testo: a.forfait ? a.risultato.replace("-", "F-") + "F" : a.risultato || "–" });
+    // Sul cellulare la colonna "Partita" non c'e': il collegamento sta qui sotto
+    if (a.partita) td.appendChild(el("span", { class: "guarda" }, [collegamento(a, T("Guarda", "Watch"))]));
+    return td;
+  }
+
   function tabellaOpen(open) {
     var corpo = el("tbody");
+    // La colonna "Partita" compare solo se nell'open c'e' almeno una partita da guardare
+    var conPartite = open.accoppiamenti.some(function (a) { return a.partita; });
     open.accoppiamenti.forEach(function (a) {
-      var azione = el("td");
+      var azione = el("td", { class: "col-partita" });
       if (a.partita) {
-        azione.appendChild(el("a", { class: "apri", href: "partite.html?p=" + encodeURIComponent(a.partita), testo: T("Guarda la partita", "Watch the game") }));
+        azione.appendChild(collegamento(a, T("Guarda la partita", "Watch the game")));
       }
       corpo.appendChild(el("tr", {}, [
         el("td", { class: "num", testo: a.scacchiera ? String(a.scacchiera) : "–" }),
         giocatore(a.bianco, a.eloB, a.risultato === "1-0"),
-        el("td", { class: "ris", testo: a.risultato || "–" }),
-        giocatore(a.nero, a.eloN, a.risultato === "0-1"),
-        azione
+        risultato(a),
+        a.senza ? el("td", { class: "senza", testo: senzaAvversario(a) }) : giocatore(a.nero, a.eloN, a.risultato === "0-1"),
+        conPartite ? azione : null
       ]));
     });
     var testa = el("thead", {}, [el("tr", {}, [
@@ -45,7 +64,7 @@
       el("th", { scope: "col", testo: T("Bianco", "White") }),
       el("th", { scope: "col", testo: T("Risultato", "Result") }),
       el("th", { scope: "col", testo: T("Nero", "Black") }),
-      el("th", { scope: "col", testo: T("Partita", "Game") })
+      conPartite ? el("th", { scope: "col", class: "col-partita", testo: T("Partita", "Game") }) : null
     ])]);
     return el("div", { class: "torneo-open" }, [
       el("h3", { testo: open.nome }),
@@ -77,7 +96,10 @@
     b.addEventListener("click", function () { seleziona(i); });
     scelta.appendChild(b);
   });
-  if (turni.length) seleziona(0);
+  // All'apertura si vede l'ultimo turno che ha gli accoppiamenti
+  var ultimo = 0;
+  turni.forEach(function (t, i) { if (t.open.length) ultimo = i; });
+  if (turni.length) seleziona(ultimo);
 
   // Esempio dal 13° Torneo
   var es = window.TURNO_ESEMPIO;
