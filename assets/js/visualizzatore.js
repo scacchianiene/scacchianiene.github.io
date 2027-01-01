@@ -78,6 +78,20 @@
     return n;
   }
 
+  /* ---- Partita incompleta: scritta sopra la scacchiera e nell'elenco ---- */
+  var elIncompleta = el("p", { class: "incompleta", hidden: "" });
+  var elSopra = document.getElementById("giocatore-sopra");
+  elSopra.parentNode.insertBefore(elIncompleta, elSopra);
+  function scriviIncompleta(p) {
+    elIncompleta.hidden = !p.incompleta;
+    elIncompleta.textContent = "";
+    if (!p.incompleta) return;
+    var n = Math.ceil(p.mosse.length / 2);
+    elIncompleta.appendChild(el("strong", { testo: T("Partita incompleta", "Incomplete game") }));
+    elIncompleta.appendChild(document.createTextNode(T(", leggibile fino alla mossa ", ", readable up to move ") + n));
+  }
+  function cosa(p) { return [p.open, turnoN(p.turno), p.risultato, p.incompleta ? T("partita incompleta", "incomplete game") : ""].filter(Boolean).join(", "); }
+
   /* ---- Scacchiera ---- */
   function leggiFen(fen) {
     var case_ = {};
@@ -356,6 +370,7 @@
     var scarica = document.getElementById("scarica");
     scarica.href = "data:application/x-chess-pgn;charset=utf-8," + encodeURIComponent(p.pgn);
     scarica.setAttribute("download", p.id + ".pgn");
+    scriviIncompleta(p);
     scriviGiocatori();
     disegnaMosse();
     vai(0);
@@ -383,7 +398,7 @@
       b.insertAdjacentHTML("beforeend", diagramma(p.fens[scelta.mossa || p.fens.length - 1]));
       if (scelta.premiata) b.appendChild(el("span", { class: "premio", testo: T("Partita più bella", "Best game") }));
       b.appendChild(el("span", { class: "chi", testo: p.bianco + " – " + p.nero }));
-      b.appendChild(el("span", { class: "cosa", testo: [p.open, turnoN(p.turno), p.risultato].filter(Boolean).join(", ") }));
+      b.appendChild(el("span", { class: "cosa", testo: cosa(p) }));
       if (L(scelta, "nota")) b.appendChild(el("span", { class: "nota", testo: L(scelta, "nota") }));
       b.addEventListener("click", function () {
         apri(p);
@@ -523,7 +538,7 @@
       var li = el("li");
       var b = el("button", { type: "button", "data-id": p.id });
       b.appendChild(el("span", { class: "chi", testo: p.bianco + " – " + p.nero }));
-      b.appendChild(el("span", { class: "cosa", testo: [p.open, turnoN(p.turno), p.risultato].filter(Boolean).join(", ") }));
+      b.appendChild(el("span", { class: "cosa", testo: cosa(p) }));
       if (corrente && corrente.id === p.id) b.setAttribute("aria-current", "true");
       b.addEventListener("click", function () { apri(p); });
       li.appendChild(b); elLista.appendChild(li);
