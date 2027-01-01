@@ -167,7 +167,6 @@ table.accoppiamenti a.apri:hover { background: var(--bordeaux); color: var(--avo
 
 .tavolo .giocatore { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; font-weight: 700; padding: 0.35rem 0.2rem; }
 .tavolo .giocatore .elo { font-weight: 400; color: var(--oro); }
-.incompleta { margin: 0.3rem 0 0; padding: 0.25rem 0.6rem; background: var(--avorio-chiaro); border-left: 8px solid var(--bordeaux); font-size: 0.95rem; line-height: 1.3; }
 .scacchiera { position: relative; display: grid; grid-template-columns: repeat(8, 1fr); aspect-ratio: 1; border: 10px solid var(--bordeaux-scuro); outline: 2px solid var(--oro-chiaro); outline-offset: -6px; background: var(--bordeaux-scuro); }
 .casa { position: relative; aspect-ratio: 1; }
 .casa.chiara { background: var(--casa-chiara); }
