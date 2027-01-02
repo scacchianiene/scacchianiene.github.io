@@ -1,10 +1,11 @@
 /* Iscritti al torneo, letti da Vesus. Solo dati pubblici: nome, titolo, Elo, federazione, provincia.
    Mai telefono, email, anno di nascita o pagamenti. */
 window.ISCRITTI = {
-  aggiornato: "1 gennaio 2027", aggiornato_en: "1 January 2027",
+  aggiornato: "2 gennaio 2027", aggiornato_en: "2 January 2027",
   open: [
     { nome: "Open A", fascia: "ELO ≥ 1900", giocatori: [
       { nome: "Bogacheva Nikol", titolo: "WCM", elo: 1978, fed: "ITA", prov: "RM" },
+      { nome: "Calabrese Claudio", titolo: "CN", elo: 1948, fed: "ITA", prov: "FR" },
       { nome: "Caporali Pietro", titolo: "1N", elo: 1900, fed: "ITA", prov: "FI" },
       { nome: "Ciampi Vincenzo", titolo: "FM", elo: 1964, fed: "ITA", prov: "RM" },
       { nome: "Cobas Ferrer Dayamy", titolo: "WCM", elo: 1912, fed: "ITA", prov: "RM" },
@@ -53,6 +54,7 @@ window.ISCRITTI = {
       { nome: "Ichim William", titolo: "2N", elo: 1473, fed: "ITA", prov: "LT" },
       { nome: "Liani Carlo", titolo: "3N", elo: 1552, fed: "ITA", prov: "RM" },
       { nome: "Liberatore Pietro", titolo: "3N", elo: 1530, fed: "ITA", prov: "AQ" },
+      { nome: "Lina Cristian", titolo: "", elo: 1399, fed: "ROU", prov: "RM" },
       { nome: "Martini Massimo", titolo: "", elo: 1399, fed: "ITA", prov: "RM" },
       { nome: "Mastrostefano Daniele", titolo: "2N", elo: 1621, fed: "ITA", prov: "RM" },
       { nome: "Proietti Cobas Marcelo", titolo: "", elo: 1399, fed: "ITA", prov: "RM" },
@@ -62,7 +64,8 @@ window.ISCRITTI = {
       { nome: "Sinesi Samuele", titolo: "", elo: 1399, fed: "ITA", prov: "RM" },
       { nome: "Soldano Michele", titolo: "3N", elo: 1500, fed: "ITA", prov: "RM" },
       { nome: "Spadone Daniele", titolo: "3N", elo: 1547, fed: "ITA", prov: "RM" },
-      { nome: "Stupak Andrii", titolo: "2N", elo: 1638, fed: "ITA", prov: "TE" }
+      { nome: "Stupak Andrii", titolo: "2N", elo: 1638, fed: "ITA", prov: "TE" },
+      { nome: "Tesori Beatrice", titolo: "3N", elo: 1579, fed: "ITA", prov: "RM" }
     ] }
   ]
 };
